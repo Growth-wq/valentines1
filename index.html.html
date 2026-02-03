@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ffe6f0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        h1 {
+            color: #ff3366;
+            font-size: 3em;
+        }
+        
+        .btn {
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        #yes {
+            background-color: #ff6699;
+            color: white;
+            font-size: 2em;
+            /* super big */
+            padding: 60px 70px;
+        }
+        
+        #no {
+            background-color: #cccccc;
+            color: black;
+            position: absolute;
+            font-size: 1em;
+            /* smaller */
+            padding: 10px 20px;
+        }
+        
+        #valentine-img {
+            width: 300px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #celebration {
+            margin-top: 20px;
+            font-size: 2em;
+            color: #ff3366;
+            display: none;
+            /* hidden until Yes is clicked */
+        }
+        
+        #celebration img {
+            width: 250px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Wrap the main content in a container -->
+    <div id="main-content">
+        <h1 id="main-title"> Hi Fatima, Will you be my Valentine? </h1>
+
+        <!-- Image that changes -->
+        <img id="valentine-img" src="happy.jpg" alt="Valentine Image">
+
+        <button id="yes" class="btn">Yes</button>
+        <button id="no" class="btn">No</button>
+    </div>
+
+    <!-- Celebration section -->
+    <div id="celebration">
+        <p>LESGOOO 🎉 See you the 14th babygirl 💕</p>
+        <img src="dancing.gif" alt="Celebration GIF">
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no');
+        const yesBtn = document.getElementById('yes');
+        const valentineImg = document.getElementById('valentine-img');
+        const celebration = document.getElementById('celebration');
+        const mainContent = document.getElementById('main-content');
+        const mainTitle = document.getElementById('main-title');
+
+        // Place "No" button initially
+        noBtn.style.left = "50%";
+        noBtn.style.top = "70%";
+
+        // Make "No" button run away and change image + phrase
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+
+            // Change the image when "No" is hovered
+            valentineImg.src = "sad.jpg";
+
+            // Change the main phrase
+            mainTitle.textContent = "We are not playing here hurry up and click yes";
+        });
+
+        // Action when "Yes" is clicked
+        yesBtn.addEventListener('click', () => {
+            // Instantly hide the main content
+            mainContent.style.display = "none";
+            // Instantly show the celebration
+            celebration.style.display = "block";
+        });
+    </script>
+</body>
+
+</html>
